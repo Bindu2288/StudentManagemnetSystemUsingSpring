@@ -36,15 +36,18 @@ public class StudentServiceImp implements StudentService{
 	}
 
 	@Override
-	public Student updateStudent(int id, Student s) {
+	public Student updateStudent(Student s) {
 		// TODO Auto-generated method stub
-		Student s1=repo.findById(id).get();
+		//Student s1=repo.findById(id).get();
+		 Student s1= repo.findById(s.getId())
+		            .orElseThrow(() -> new RuntimeException("Student not found"));
 		s1.setFirstname(s.getFirstname());
 		s1.setLastname(s.getLastname());
 		s1.setEmail(s.getEmail());
 		
-		repo.save(s1);
-		return null;
+		
+		return repo.save(s1);
+		
 	}
 
 	@Override

@@ -12,7 +12,7 @@ public interface StudentService {
 	
 	public void saveStudent(Student s);
 	
-	public Student updateStudent(int id, Student s);
+	public Student updateStudent( Student s);
 	
 	public void deleteStudent(int id);
 	

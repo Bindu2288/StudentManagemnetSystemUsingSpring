@@ -45,7 +45,7 @@ public class StudentController {
 	}
 	@PostMapping("/updateStudent/{id}")
 	public String updateStudent(@PathVariable int id,@ModelAttribute Student s) {
-		service.updateStudent(id,s);
+		service.updateStudent(s);
 		return "redirect:/";
 	}
 	
